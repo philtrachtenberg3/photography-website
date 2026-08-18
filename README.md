@@ -4,6 +4,8 @@ A photo-first portfolio, mostly cityscapes and architecture with the
 occasional bit of nature. Built with [Astro](https://astro.build) — no
 server, no database, just files.
 
+![Homepage screenshot](.github/screenshot.png)
+
 ## Running it locally
 
 ```bash
@@ -54,8 +56,11 @@ Two things, every time:
 
    Field notes:
    - `date` is when the photo was taken, not when you're adding it.
-   - `tags` accepts `architecture`, `nature`, or both — it drives the
-     category filter on the homepage, so pick what's actually in frame.
+   - `tags` accepts `architecture`, `nature`, `art`, `street`, or any
+     combination — it drives the category filter on the homepage, so pick
+     what's actually in frame. To add a new category, add it to the enum
+     in `src/content.config.ts` and add a matching button in
+     `src/components/FilterBar.astro`.
    - `city` populates the city filter automatically. New cities just
      show up — nothing else to configure.
    - `alt` should describe the photo itself (for accessibility/screen
@@ -82,11 +87,9 @@ public/
   fonts/               self-hosted Bricolage Grotesque + Space Grotesk
 ```
 
-The dozen photos currently in `src/content/photos/` are **placeholders**
-— flat CSS-generated patterns standing in for real photography, so the
-site works end-to-end out of the box. Swap them out for your own whenever
-you're ready; delete the placeholder `.md` files and `.png` files once
-you've got real ones in.
+`.github/screenshot.png` is just the README image above — regenerate it
+any time the homepage changes noticeably (there's no script for this yet,
+it was taken manually).
 
 ## Deploying
 
