@@ -1,0 +1,73 @@
+---
+const { pathname } = Astro.url;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">PHIL<span>.</span>T</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li>
+          <a href="/" aria-current={isActive('/') ? 'page' : undefined}>Work</a>
+        </li>
+        <li>
+          <a href="/about" aria-current={isActive('/about') ? 'page' : undefined}>About</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-2xs);
+  }
+  .wordmark {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .wordmark span {
+    color: var(--accent);
+  }
+  .primary-nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+  }
+  .primary-nav a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    letter-spacing: 0.03em;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+  }
+  .primary-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .primary-nav a[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .primary-nav ul {
+      gap: var(--space-xs);
+    }
+  }
+</style>

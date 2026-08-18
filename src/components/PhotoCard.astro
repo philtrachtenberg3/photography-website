@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'photos'>;
+}
+
+const { entry } = Astro.props;
+const { title, date, city, country, tags, image, alt } = entry.data;
+
+const dateLabel = date.toLocaleDateString('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<figure
+  class="frame is-pending"
+  data-city={city}
+  data-tags={tags.join(' ')}
+>
+  <a class="tile-link" href={`/photos/${entry.id}`} aria-label={`${title} — ${city}, ${country}`}>
+    <div class="tile">
+      <Image src={image} alt={alt} width={800} height={1067} loading="lazy" />
+    </div>
+  </a>
+  <figcaption>
+    <a class="loc" href={`/photos/${entry.id}`}>{city}, {country}</a>
+    <span class="date">{dateLabel}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .frame {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .frame[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .frame.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .frame {
+      transition: opacity 420ms ease-out, transform 420ms ease-out;
+    }
+  }
+
+  .tile-link {
+    display: block;
+  }
+  .tile {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: var(--tile-a);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .tile :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .frame:hover .tile {
+    filter: brightness(1.03);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      transition: filter 200ms ease-out;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2xs);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+  figcaption .loc {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease-out;
+  }
+  .frame:hover figcaption .loc {
+    border-color: var(--accent);
+  }
+  figcaption .date {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const photos = await getCollection('photos');
+  return photos.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { title, date, city, country, tags, image, alt } = entry.data;
+const hasStory = entry.body != null && entry.body.trim().length > 0;
+const { Content } = await render(entry);
+
+const dateLabel = date.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout title={`${title} — Phil T. Photography`} description={`${title} — ${city}, ${country}`}>
+  <main class="wrap detail">
+    <a class="back" href="/">&larr; Work</a>
+
+    <figure class="photo">
+      <Image src={image} alt={alt} width={1600} height={2133} />
+    </figure>
+
+    <div class="meta">
+      <div class="meta-primary">
+        <h1>{title}</h1>
+        <p class="location">{city}, {country}</p>
+      </div>
+      <div class="meta-secondary">
+        <p class="date">{dateLabel}</p>
+        <ul class="tags">
+          {tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    {hasStory && (
+      <div class="story">
+        <Content />
+      </div>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  .detail {
+    padding-block: var(--space-md) var(--space-xl);
+  }
+  .back {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+  }
+  .back:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .photo {
+    margin: 0;
+    background: var(--tile-a);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--line);
+  }
+  .meta h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .location {
+    margin-top: var(--space-3xs);
+    color: var(--ink-soft);
+  }
+  .meta-secondary {
+    text-align: right;
+  }
+  .date {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    gap: var(--space-2xs);
+    justify-content: flex-end;
+    margin: var(--space-3xs) 0 0;
+    padding: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .story {
+    max-width: 62ch;
+    margin-top: var(--space-md);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .story :global(p + p) {
+    margin-top: var(--space-2xs);
+  }
+
+  @media (max-width: 640px) {
+    .meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .meta-secondary {
+      text-align: left;
+    }
+    .tags {
+      justify-content: flex-start;
+    }
+  }
+</style>

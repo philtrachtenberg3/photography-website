@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilterBar from '../components/FilterBar.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+
+const photos = await getCollection('photos');
+photos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const cities = [...new Set(photos.map((p) => p.data.city))].sort();
+---
+
+<BaseLayout title="Phil T. — Photography">
+  <main id="top">
+    <section class="hero wrap">
+      <span class="eyebrow">Photography — 2019–2026</span>
+      <h1>Photos from around the<br /><em>world.</em></h1>
+      <p>
+        A running collection of photos from my travels. Dated and located, mostly unedited - new ones added as I take them.
+      </p>
+    </section>
+
+    <FilterBar cities={cities} />
+
+    <section class="gallery-section wrap" id="work">
+      <h2 class="visually-hidden">Selected work</h2>
+      {photos.length === 0 ? (
+        <p class="empty-state">No photos yet — add one to <code>src/content/photos/</code>.</p>
+      ) : (
+        <div class="gallery">
+          {photos.map((entry) => (
+            <PhotoCard entry={entry} />
+          ))}
+        </div>
+      )}
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-xl) var(--space-lg);
+  }
+  .hero .eyebrow {
+    display: block;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-sm);
+  }
+  .hero h1 {
+    font-weight: 800;
+    font-size: clamp(3.25rem, 8.5vw, 8rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--ink-soft);
+  }
+  .hero p {
+    max-width: 40ch;
+    margin-top: var(--space-md);
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+
+  .gallery-section {
+    padding-block: var(--space-lg);
+  }
+  .empty-state {
+    color: var(--ink-soft);
+  }
+  .empty-state code {
+    background: var(--accent-soft);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  @media (max-width: 1100px) {
+    .gallery {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 440px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  if (
+    window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+    'IntersectionObserver' in window
+  ) {
+    const frames = document.querySelectorAll<HTMLElement>('.frame.is-pending');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const index = Array.prototype.indexOf.call(frames, el);
+            const delay = (index % 6) * 40;
+            setTimeout(() => el.classList.remove('is-pending'), delay);
+            io.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    frames.forEach((f) => io.observe(f));
+  } else {
+    document
+      .querySelectorAll('.frame.is-pending')
+      .forEach((f) => f.classList.remove('is-pending'));
+  }
+</script>

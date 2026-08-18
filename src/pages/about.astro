@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About — Phil T. Photography">
+  <main class="wrap about">
+    <h1>About</h1>
+
+    <div class="body">
+      <!-- TODO: replace with your own bio — this is placeholder copy. -->
+      <p>
+        I take a lot of pictures I think are pretty cool — mostly buildings,
+        wherever I happen to be. Skylines, facades, the way light lands on a
+        wall at the wrong time of day. Every so often something without a
+        straight edge sneaks in too.
+      </p>
+      <p>
+        Everything here is dated and located. Some photos get a few lines
+        about what I was looking at; most just get to stand on their own.
+      </p>
+      <p>
+        <a href="mailto:email@email.com">email@email.com</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-block: var(--space-xl) var(--space-lg);
+    max-width: 62ch;
+  }
+  h1 {
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .body a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+interface Props {
+  cities: string[];
+}
+
+const { cities } = Astro.props;
+---
+
+<nav class="filter-bar" aria-label="Filter photos">
+  <div class="wrap">
+    <div class="filter-group" role="group" aria-label="Filter by city" data-filter-group="city">
+      <span class="filter-label">City</span>
+      <button class="pill is-active" data-value="all" aria-pressed="true">All</button>
+      {cities.map((city) => (
+        <button class="pill" data-value={city.toLowerCase()} aria-pressed="false">{city}</button>
+      ))}
+    </div>
+    <div class="filter-sep" aria-hidden="true"></div>
+    <div class="filter-group" role="group" aria-label="Filter by category" data-filter-group="category">
+      <span class="filter-label">Category</span>
+      <button class="pill is-active" data-value="all" aria-pressed="true">All</button>
+      <button class="pill" data-value="architecture" aria-pressed="false">Architecture</button>
+      <button class="pill" data-value="nature" aria-pressed="false">Nature</button>
+      <button class="pill" data-value="art" aria-pressed="false">Art</button>
+      <button class="pill" data-value="street" aria-pressed="false">Street</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .filter-bar {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-bar .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-md);
+    padding-block: var(--space-2xs);
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+  .filter-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-right: var(--space-3xs);
+  }
+  .pill {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    padding: 0.2rem 0;
+    border-bottom: 1px solid transparent;
+    transition: color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .pill:hover {
+    color: var(--ink);
+  }
+  .pill.is-active {
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .filter-sep {
+    width: 1px;
+    align-self: stretch;
+    background: var(--line);
+  }
+</style>
+
+<script>
+  const groups = document.querySelectorAll<HTMLElement>('[data-filter-group]');
+  const frames = document.querySelectorAll<HTMLElement>('.frame');
+
+  const active: Record<string, string> = { city: 'all', category: 'all' };
+
+  function applyFilters() {
+    frames.forEach((frame) => {
+      const city = (frame.dataset.city ?? '').toLowerCase();
+      const tags = (frame.dataset.tags ?? '').toLowerCase().split(' ');
+
+      const cityMatch = active.city === 'all' || city === active.city;
+      const categoryMatch = active.category === 'all' || tags.includes(active.category);
+
+      frame.hidden = !(cityMatch && categoryMatch);
+    });
+  }
+
+  groups.forEach((group) => {
+    const key = group.dataset.filterGroup!;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.pill');
+      if (!btn) return;
+
+      group.querySelectorAll('.pill').forEach((p) => {
+        p.classList.remove('is-active');
+        p.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      active[key] = btn.dataset.value ?? 'all';
+      applyFilters();
+    });
+  });
+</script>

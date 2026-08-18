@@ -1,0 +1,44 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; {year} &mdash; built photo by photo.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/">Work</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+  }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-sm);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+  .site-footer nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+  }
+  .site-footer a {
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: var(--accent);
+  }
+</style>
