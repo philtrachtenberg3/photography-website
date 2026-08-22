@@ -88,8 +88,16 @@ public/
 ```
 
 `.github/screenshot.png` is just the README image above — regenerate it
-any time the homepage changes noticeably (there's no script for this yet,
-it was taken manually).
+any time the homepage changes noticeably:
+
+```bash
+nvm use 20   # Playwright needs Node 20+; the site itself still targets 18.20.8
+npm run screenshot
+```
+
+Reuses your `npm run dev` server if one's already running, otherwise
+starts and stops one itself. First run downloads Chromium (via
+Playwright) automatically.
 
 ## Deploying
 

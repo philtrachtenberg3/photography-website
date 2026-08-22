@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# local tooling cache (npm run screenshot — downloaded Chromium libs, etc.)
+.cache/
+
 # generated types
 .astro/
 
